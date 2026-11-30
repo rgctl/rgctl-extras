@@ -1,0 +1,14 @@
+{
+  "id": "rgctl-refactorer",
+  "kind": "agent",
+  "version": "0.1.0",
+  "tier": "official",
+  "summary": "Plan and execute small, verified refactors from clones, dead code, and impact.",
+  "description": "A subagent for structural cleanup: duplicate clusters, dead surface, and high-fan-in changes. It writes a plan first, edits in small batches, verifies each batch, and stops on unexpected impact. This is the one agent allowed to change code.",
+  "min_rgctl": "0.4.30",
+  "rgctl_schema": 1,
+  "license": "MIT",
+  "tags": ["agent", "refactoring", "clones", "dead-code", "impact"],
+  "hosts": ["claude", "cursor", "opencode", "gemini"],
+  "network": false
+}

@@ -15,6 +15,9 @@ packs/frameworks/java-micronaut/
 packs/policies/impact-budgets/
 ├── pack.json
 └── impact-budgets.json
+packs/agents/rgctl-perf-engineer/
+├── pack.json
+└── AGENT.md
 ```
 
 Skill packs may include extra files (`references/*.md`, examples) — every file is installed
@@ -25,7 +28,7 @@ under the owning skill directory.
 | Field | Required | Notes |
 |---|---|---|
 | `id` | yes | kebab-case, unique; skill `name` must match |
-| `kind` | yes | `skill`, `policy`, `framework-rules`, `template` |
+| `kind` | yes | `skill`, `agent`, `policy`, `framework-rules`, `template` |
 | `version` | yes | semver |
 | `tier` | yes | `official`, `verified`, `community` |
 | `summary` | yes | one line, ≤ 140 chars |
@@ -36,6 +39,7 @@ under the owning skill directory.
 | `tags` | yes | non-empty list |
 | `tools` | no | adapter subset; omitted means all |
 | `language` | framework-rules only | must equal the TOML `language` |
+| `hosts` | agent only | subset of `claude`, `cursor`, `opencode`, `gemini`; omitted means all |
 | `network` | no | must be `false` in v1 |
 
 Schema: [`schema/pack.schema.json`](../schema/pack.schema.json).
@@ -68,6 +72,50 @@ Write skills that are:
 - **Host-neutral:** one `SKILL.md`; no IDE-specific variants.
 - **Read-only unless stated:** most analysis skills must not edit source.
 - **Offline:** work with an existing `.rgctl/` snapshot and no network.
+
+## Agent packs
+
+An agent pack is a **subagent** definition: isolated context, focused system prompt, and a
+compact result. It contains exactly one `AGENT.md`:
+
+```yaml
+---
+name: rgctl-perf-engineer
+description: >-
+  Performance engineering specialist ... Use proactively when ...
+---
+
+# rgctl-perf-engineer
+
+## Role
+## When to Use
+## Graph Protocol
+## Workflow
+## Output
+## Write Scope
+```
+
+Rules enforced by `npm run validate`:
+
+- `name` equals the pack id; `description` names concrete delegation triggers.
+- `AGENT.md` includes `## Graph Protocol`, `## Output`, and `## Write Scope`.
+- Graph commands use `-f json`; no `rgctl serve`; no source `extras-managed` marker.
+- The pack declares an output artifact and a write scope.
+- The pack contains no extra files (v1).
+
+The installer renders host-specific frontmatter and preserves the body byte-for-byte:
+
+| Host | Frontmatter |
+|---|---|
+| Claude, Cursor, Gemini | `name`, `description` |
+| OpenCode | `description`, `mode: subagent` |
+
+Models and tool lists are omitted intentionally: they differ per host and inheritance is the
+portable default.
+
+Write scope is instruction-level, not a security boundary. Read-only agents may write one named
+report; generators may write only their docs/test directories; the refactorer must produce a plan
+and verify each batch.
 
 ## Framework rule packs
 
@@ -143,4 +191,6 @@ node --test
 - [ ] No destructive commands or secret handling.
 - [ ] Framework rules are additive, unique, and documented with a known-good example.
 - [ ] Policy numbers are explained and overridable.
+- [ ] Agent packs include the graph protocol, output artifact, and write scope.
+- [ ] Agent descriptions name concrete triggers and say when not to delegate.
 - [ ] Security checklist completed (`docs/security-checklist.md`).

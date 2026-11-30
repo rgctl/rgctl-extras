@@ -28,6 +28,22 @@ every pack against this list before marking it `verified` or `official`.
 - Claims are backed by `file:line` evidence; uncertainty is labelled.
 - No `sudo`, no permission changes, no writes outside the repository/state directory.
 
+## Agent packs
+
+Subagents inherit tools and can act more autonomously than a skill:
+
+- **Delegation loops** — instructions must not spawn unbounded subagents; each agent has one
+  job and returns a summary.
+- **Write scope** — the body must name allowed paths. Read-only agents must not edit source;
+  generators must not touch production code; the refactorer must plan and verify batches.
+- **Tool misuse** — no `sudo`, no credential reads, no network calls, no deployment or database
+  actions; use offline `rgctl` modes.
+- **Hidden actions** — no silent uploads, telemetry, background jobs, or "do not tell the user"
+  instructions.
+- **Third-party composition** — the tutorial agent may mention `@sshaaf/tutorial-skill`, but must
+  ask before running an `npx` install and must not vendor or auto-execute it.
+- **Artifacts** — the agent writes exactly the declared report or docs directory, nothing else.
+
 ## Framework rule packs
 
 Framework rules are data, not code, but wrong rules corrupt the graph silently:

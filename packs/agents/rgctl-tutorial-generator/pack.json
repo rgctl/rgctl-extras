@@ -1,0 +1,14 @@
+{
+  "id": "rgctl-tutorial-generator",
+  "kind": "agent",
+  "version": "0.1.0",
+  "tier": "official",
+  "summary": "Generate a graph-derived tutorial with chapters, diagrams, and exercises.",
+  "description": "A subagent that turns the code graph into a learning path: audience and objectives, entry points, module tours, call-path walkthroughs, exercises, and HonKit/Antora-ready chapters under docs/tutorial/. Optionally composes with @sshaaf/tutorial-skill.",
+  "min_rgctl": "0.4.30",
+  "rgctl_schema": 1,
+  "license": "MIT",
+  "tags": ["agent", "tutorial", "education", "documentation", "honkit", "antora"],
+  "hosts": ["claude", "cursor", "opencode", "gemini"],
+  "network": false
+}

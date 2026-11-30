@@ -5,7 +5,16 @@
   "description": "Metadata for one pack in the rgctl-extras catalog. The catalog is generated from these manifests; see docs/authoring.md.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["id", "kind", "version", "tier", "summary", "min_rgctl", "license", "tags"],
+  "required": [
+    "id",
+    "kind",
+    "version",
+    "tier",
+    "summary",
+    "min_rgctl",
+    "license",
+    "tags"
+  ],
   "properties": {
     "id": {
       "type": "string",
@@ -13,14 +22,24 @@
       "description": "Kebab-case, unique across the catalog. Skills must keep SKILL.md frontmatter name equal to this."
     },
     "kind": {
-      "enum": ["skill", "policy", "framework-rules", "template"]
+      "enum": [
+        "skill",
+        "agent",
+        "policy",
+        "framework-rules",
+        "template"
+      ]
     },
     "version": {
       "type": "string",
       "pattern": "^\\d+\\.\\d+\\.\\d+(?:[-+][0-9A-Za-z.-]+)?$"
     },
     "tier": {
-      "enum": ["official", "verified", "community"]
+      "enum": [
+        "official",
+        "verified",
+        "community"
+      ]
     },
     "summary": {
       "type": "string",
@@ -47,11 +66,17 @@
     "tags": {
       "type": "array",
       "minItems": 1,
-      "items": { "type": "string", "minLength": 1 }
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
     },
     "tools": {
       "type": "array",
-      "items": { "type": "string", "minLength": 1 },
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
       "description": "Optional adapter subset; omitted means every registry adapter."
     },
     "language": {
@@ -61,12 +86,34 @@
     "network": {
       "const": false,
       "description": "v1 packs are offline-only."
+    },
+    "hosts": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "claude",
+          "cursor",
+          "opencode",
+          "gemini"
+        ]
+      },
+      "description": "Agent packs only: host subset to render for. Omitted means all supported hosts."
     }
   },
   "allOf": [
     {
-      "if": { "properties": { "kind": { "const": "framework-rules" } } },
-      "then": { "required": ["language"] }
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "framework-rules"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "language"
+        ]
+      }
     }
   ]
 }

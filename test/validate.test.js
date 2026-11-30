@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
 import { validatePack } from '../lib/validate.js';
-import { cleanup, tempDir, writeSkillPack } from './helpers.js';
+import { cleanup, tempDir, writeAgentPack, writeSkillPack } from './helpers.js';
 
 test('skill without description fails validation', () => {
   const root = tempDir();
@@ -157,5 +157,113 @@ test('shipped packs all validate', () => {
   for (const dir of dirs) {
     const { errors } = validatePack(dir);
     assert.deepEqual(errors, [], `${dir}: ${errors.join('; ')}`);
+  }
+});
+
+test('agent pack requires AGENT.md and the graph contract sections', () => {
+  const root = tempDir();
+  try {
+    const dir = writeAgentPack(root, 'bad-agent', {
+      agent: `---
+name: bad-agent
+description: Test.
+---
+
+# bad-agent
+`
+    });
+    const { errors } = validatePack(dir);
+    assert.ok(errors.some((error) => /Graph Protocol/.test(error)), errors.join('\n'));
+    assert.ok(errors.some((error) => /## Output/.test(error)), errors.join('\n'));
+    assert.ok(errors.some((error) => /## Write Scope/.test(error)), errors.join('\n'));
+  } finally {
+    cleanup(root);
+  }
+});
+
+test('agent name must equal the pack id', () => {
+  const root = tempDir();
+  try {
+    const dir = writeAgentPack(root, 'id-agent', {
+      agent: `---
+name: other-agent
+description: Test.
+---
+
+## Graph Protocol
+
+\`\`\`bash
+rgctl -f json status
+\`\`\`
+
+## Output
+
+Report.
+
+## Write Scope
+
+Report only.
+`
+    });
+    const { errors } = validatePack(dir);
+    assert.ok(errors.some((error) => /must equal pack id/.test(error)), errors.join('\n'));
+  } finally {
+    cleanup(root);
+  }
+});
+
+test('agent pack rejects unknown hosts', () => {
+  const root = tempDir();
+  try {
+    const dir = writeAgentPack(root, 'host-agent', { manifest: { hosts: ['codex'] } });
+    const { errors } = validatePack(dir);
+    assert.ok(errors.some((error) => /unknown agent host "codex"/.test(error)), errors.join('\n'));
+  } finally {
+    cleanup(root);
+  }
+});
+
+test('agent pack rejects extra files', () => {
+  const root = tempDir();
+  try {
+    const dir = writeAgentPack(root, 'extra-agent');
+    fs.writeFileSync(path.join(dir, 'notes.md'), 'extra');
+    const { errors } = validatePack(dir);
+    assert.ok(errors.some((error) => /exactly one AGENT\.md/.test(error)), errors.join('\n'));
+  } finally {
+    cleanup(root);
+  }
+});
+
+test('agent pack rejects non-JSON graph commands and serve requirements', () => {
+  const root = tempDir();
+  try {
+    const dir = writeAgentPack(root, 'cmd-agent', {
+      agent: `---
+name: cmd-agent
+description: Test.
+---
+
+## Graph Protocol
+
+\`\`\`bash
+rgctl find --limit 5
+rgctl serve
+\`\`\`
+
+## Output
+
+Report.
+
+## Write Scope
+
+Report only.
+`
+    });
+    const { errors } = validatePack(dir);
+    assert.ok(errors.some((error) => /must use -f json/.test(error)), errors.join('\n'));
+    assert.ok(errors.some((error) => /must not require rgctl serve/.test(error)), errors.join('\n'));
+  } finally {
+    cleanup(root);
   }
 });

@@ -18,6 +18,7 @@ Usage:
   rgctl-extras search <query>
   rgctl-extras info <pack>
   rgctl-extras add <pack...> [--tools <ids|all>] [--global] [--dry-run] [--force]
+      Skills default to core's adapters; agent packs default to claude,cursor.
   rgctl-extras remove <pack...> [--global] [--dry-run] [--force]
   rgctl-extras verify [--global]
   rgctl-extras frameworks list
@@ -144,6 +145,7 @@ function commandInfo (flags, id) {
     `files:     ${packFiles(pack).join(', ')}`
   ];
   if (pack.kind === 'skill') lines.push('', `install:   rgctl-extras add ${pack.id} --tools cursor,claude,codex,agents,antigravity`);
+  else if (pack.kind === 'agent') lines.push('', `hosts:     ${(pack.hosts ?? []).join(', ')}`, `install:   rgctl-extras add ${pack.id} --tools claude,cursor,opencode,gemini`);
   else if (pack.kind === 'policy') lines.push('', `install:   rgctl-extras add ${pack.id}`, `use:       rgctl check --policy-file .rgctl-extras/policies/${pack.id}.json`);
   else if (pack.kind === 'framework-rules') lines.push('', `export:    rgctl-extras frameworks export ${pack.id} --out <dir>`, `apply:     rgctl-extras frameworks apply ${pack.id} --checkout <core-checkout>`);
   out(flags, { schema_version: 1, command: 'info', pack }, lines.join('\n'));

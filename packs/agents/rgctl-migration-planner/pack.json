@@ -1,0 +1,14 @@
+{
+  "id": "rgctl-migration-planner",
+  "kind": "agent",
+  "version": "0.1.0",
+  "tier": "official",
+  "summary": "Produce a dependency-ordered migration plan with boundaries and rollback.",
+  "description": "A subagent that plans a strangler-fig or framework migration from graph evidence: candidate boundaries, dependency order, blast radius, dead surface, per-slice verification, and rollback. Read-only apart from MIGRATION_PLAN.md.",
+  "min_rgctl": "0.4.30",
+  "rgctl_schema": 1,
+  "license": "MIT",
+  "tags": ["agent", "migration", "modernization", "strangler-fig", "planning"],
+  "hosts": ["claude", "cursor", "opencode", "gemini"],
+  "network": false
+}

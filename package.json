@@ -1,7 +1,7 @@
 {
   "name": "@rgctl/extras",
   "version": "0.1.0",
-  "description": "Community skills, DI/framework rule packs, and policy presets for rgctl",
+  "description": "Community skills, graph-native subagents, DI/framework rule packs, and policy presets for rgctl",
   "type": "module",
   "license": "MIT",
   "bin": {
@@ -32,6 +32,7 @@
   "keywords": [
     "rgctl",
     "agent-skills",
+    "subagents",
     "code-graph",
     "dependency-injection",
     "static-analysis"

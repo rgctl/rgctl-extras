@@ -1,0 +1,14 @@
+{
+  "id": "rgctl-test-generator",
+  "kind": "agent",
+  "version": "0.1.0",
+  "tier": "official",
+  "summary": "Generate focused tests from changed symbols, callers, and path conditions.",
+  "description": "A subagent that maps a change to the symbols and call paths that matter, derives branch conditions from CFG/PDG slices, and writes tests in the repository's existing style. Writes test files and TEST_PLAN.md only.",
+  "min_rgctl": "0.4.30",
+  "rgctl_schema": 1,
+  "license": "MIT",
+  "tags": ["agent", "tests", "test-generation", "coverage", "cpg"],
+  "hosts": ["claude", "cursor", "opencode", "gemini"],
+  "network": false
+}

@@ -1,0 +1,14 @@
+{
+  "id": "rgctl-threat-analyzer",
+  "kind": "agent",
+  "version": "0.1.0",
+  "tier": "official",
+  "summary": "Threat modeling and attack-surface analysis from routes, taint, and dependency evidence.",
+  "description": "A subagent that builds a STRIDE threat model from graph-visible entry points, trust boundaries, taint paths, and vulnerability reachability, with an evidence-backed DFD and mitigation plan. Read-only apart from THREAT_MODEL.md.",
+  "min_rgctl": "0.4.30",
+  "rgctl_schema": 1,
+  "license": "MIT",
+  "tags": ["agent", "security", "threat-model", "stride", "taint"],
+  "hosts": ["claude", "cursor", "opencode", "gemini"],
+  "network": false
+}

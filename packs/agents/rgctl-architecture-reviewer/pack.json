@@ -1,0 +1,14 @@
+{
+  "id": "rgctl-architecture-reviewer",
+  "kind": "agent",
+  "version": "0.1.0",
+  "tier": "official",
+  "summary": "Review boundaries, coupling, cycles, and policy violations from the graph.",
+  "description": "A subagent for architecture review: communities and coupling, centrality and chokepoints, duplicate structure, dead surface, and policy crossings, synthesized into a prioritized review with evidence. Read-only apart from ARCHITECTURE_REVIEW.md.",
+  "min_rgctl": "0.4.30",
+  "rgctl_schema": 1,
+  "license": "MIT",
+  "tags": ["agent", "architecture", "coupling", "communities", "review"],
+  "hosts": ["claude", "cursor", "opencode", "gemini"],
+  "network": false
+}

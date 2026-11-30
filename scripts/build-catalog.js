@@ -10,6 +10,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { listFiles, sha256, stableJson, toPosix } from '../lib/util.js';
 import { validatePack } from '../lib/validate.js';
+import { AGENT_HOST_IDS } from '../lib/agent-hosts.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..');
@@ -70,6 +71,7 @@ export function buildCatalogFrom (packsDir = PACKS, root = ROOT) {
     if (manifest.description) entry.description = manifest.description;
     if (manifest.language) entry.language = manifest.language;
     if (manifest.tools) entry.tools = [...manifest.tools];
+    if (manifest.kind === 'agent') entry.hosts = [...(manifest.hosts ?? AGENT_HOST_IDS)];
     entries.push(entry);
   }
 

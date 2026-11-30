@@ -1,0 +1,14 @@
+{
+  "id": "rgctl-api-impact-analyst",
+  "kind": "agent",
+  "version": "0.1.0",
+  "tier": "official",
+  "summary": "Assess API surface changes, consumers, and breaking-change risk.",
+  "description": "A subagent that inventories routes, public symbols, and injected contracts, then compares a branch or change against its consumers to produce a breaking-change report with migration notes. Read-only apart from API_IMPACT.md.",
+  "min_rgctl": "0.4.30",
+  "rgctl_schema": 1,
+  "license": "MIT",
+  "tags": ["agent", "api", "breaking-change", "routes", "impact"],
+  "hosts": ["claude", "cursor", "opencode", "gemini"],
+  "network": false
+}

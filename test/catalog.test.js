@@ -13,10 +13,24 @@ test('catalog contains the initial packs and is sorted', () => {
   assert.deepEqual(ids, [...ids].sort());
   for (const id of [
     'rgctl-onboard', 'rgctl-change-plan', 'rgctl-tests', 'rgctl-di-audit',
+    'rgctl-perf-engineer', 'rgctl-test-generator', 'rgctl-docs-generator',
+    'rgctl-tutorial-generator', 'rgctl-threat-analyzer', 'rgctl-architecture-reviewer',
+    'rgctl-migration-planner', 'rgctl-refactorer', 'rgctl-incident-responder',
+    'rgctl-api-impact-analyst',
     'java-micronaut', 'java-quarkus', 'java-guice-dagger', 'dotnet-minimal-api',
     'impact-budgets', 'strict-review', 'legacy-sunset'
   ]) {
     assert.ok(ids.includes(id), `missing ${id}`);
+  }
+});
+
+test('agent entries expose hosts and the agent kind', () => {
+  const catalog = loadCatalog();
+  const agents = catalog.packs.filter((pack) => pack.kind === 'agent');
+  assert.equal(agents.length, 10);
+  for (const agent of agents) {
+    assert.deepEqual(agent.hosts, ['claude', 'cursor', 'opencode', 'gemini']);
+    assert.ok(agent.description.length > 0);
   }
 });
 

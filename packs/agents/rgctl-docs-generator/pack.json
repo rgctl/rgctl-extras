@@ -1,0 +1,14 @@
+{
+  "id": "rgctl-docs-generator",
+  "kind": "agent",
+  "version": "0.1.0",
+  "tier": "official",
+  "summary": "Generate architecture docs, ADRs, and diagrams from the code graph.",
+  "description": "A subagent that turns graph structure into documentation: system shape, communities, entry points, dependency diagrams, and evidence-backed ADR drafts under docs/architecture/. Read-only source; writes documentation only.",
+  "min_rgctl": "0.4.30",
+  "rgctl_schema": 1,
+  "license": "MIT",
+  "tags": ["agent", "documentation", "architecture", "adr", "diagrams"],
+  "hosts": ["claude", "cursor", "opencode", "gemini"],
+  "network": false
+}

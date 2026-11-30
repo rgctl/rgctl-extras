@@ -5,6 +5,7 @@ Thanks for contributing. Extras exists so useful workflows can ship without a co
 ## What fits here
 
 - Task-specific skills (`packs/skills/`).
+- Graph-native subagents (`packs/agents/`).
 - Framework/DI extraction rules for the core catalog (`packs/frameworks/`).
 - Architecture policy presets (`packs/policies/`).
 - Authoring docs, fixtures, examples, and tests.
@@ -51,6 +52,16 @@ known-good example, and no open correctness issues.
 - Read-only unless explicitly stated; ask before writing.
 - Evidence with `file:line`; label confidence and gaps.
 - No duplication of a core skill without a clear, narrower purpose.
+
+## Agent packs
+
+- One canonical `AGENT.md`; the installer renders for Claude, Cursor, OpenCode, and Gemini.
+- Required sections: `Role`, `When to Use`, `Graph Protocol`, `Workflow`, `Output`, `Write Scope`.
+- State concrete delegation triggers in `description` and when *not* to use the agent.
+- Declare the artifact and write scope; read-only agents write one report, generators write only
+  their docs/test directories, and the refactorer must plan before editing.
+- No model or tool lists; inheritance keeps the pack portable.
+- Do not duplicate a skill without a clear reason; explain the context-isolation benefit.
 
 ## Framework rules
 

@@ -148,6 +148,36 @@ Also part of this category, but *not* skills:
 - **A27 Prompt/query cookbook** — jq recipes and `rgctl gql` examples ("top 20 callers of
   anything touched by this diff"), copy-paste, no install needed.
 
+### A2. Graph-native subagents (implemented)
+
+Skills guide the current context; subagents get an isolated context, a focused prompt, and a
+compact return value. That is the right shape for read-heavy graph work. One canonical `AGENT.md`
+is rendered for Claude Code, Cursor, OpenCode, and Gemini; agent packs default to
+`claude,cursor`.
+
+| ID | Agent | What it produces | Status |
+|---|---|---|---|
+| A2-1 | `rgctl-perf-engineer` | `PERF_REVIEW.md`: hotspots, call paths, ranked experiments | shipped |
+| A2-2 | `rgctl-test-generator` | test files + `TEST_PLAN.md` from callers and CFG/PDG conditions | shipped |
+| A2-3 | `rgctl-docs-generator` | `docs/architecture/`: system docs, C4/Mermaid, ADR drafts | shipped |
+| A2-4 | `rgctl-tutorial-generator` | `docs/tutorial/`: learning path, chapters, exercises (optional `@sshaaf/tutorial-skill`) | shipped |
+| A2-5 | `rgctl-threat-analyzer` | `THREAT_MODEL.md`: STRIDE, DFD, taint evidence | shipped |
+| A2-6 | `rgctl-architecture-reviewer` | `ARCHITECTURE_REVIEW.md`: boundaries, coupling, cycles | shipped |
+| A2-7 | `rgctl-migration-planner` | `MIGRATION_PLAN.md`: ordered slices and rollback | shipped |
+| A2-8 | `rgctl-refactorer` | `REFACTOR_PLAN.md` + verified code batches | shipped |
+| A2-9 | `rgctl-incident-responder` | `INCIDENT_NOTES.md`: stack frame → call path → hypotheses | shipped |
+| A2-10 | `rgctl-api-impact-analyst` | `API_IMPACT.md`: surface, consumers, breaking changes | shipped |
+| A2-11 | `rgctl-verifier` | independent "is this actually done?" check over diffs and tests | next |
+| A2-12 | `rgctl-dependency-upgrader` | upgrade plan with API-impact and reachability evidence | next |
+| A2-13 | `rgctl-security-fixer` | taint-backed fix proposals with regression tests | next |
+| A2-14 | `rgctl-mentor` | guided codebase walkthrough for a new contributor | next |
+| A2-15 | `rgctl-issue-triage` | issue text → impacted symbols → plan and owner hints | next |
+
+Hard rules: every agent embeds the same graph protocol (`-f json`, bounded, escalation order,
+`file:line` evidence, `recovery_command`, no server), declares an output artifact, and declares a
+write scope. Read-only analysts write one report; the test/docs/tutorial generators write only
+their directories; the refactorer plans first and verifies each batch.
+
 ### B. DI and framework rules (implemented in the first slice)
 
 Core's framework catalog (`crates/rgctl-plugin-helpers/frameworks/*.toml`) is declarative and
@@ -296,7 +326,14 @@ install. Say so in the README to avoid promising dynamic plugins.
 - Four framework/DI rule packs (Micronaut, Quarkus, Guice/Dagger, .NET Minimal APIs) with
   schema validation and `frameworks export|apply` against a core checkout.
 - Three policy presets (impact budgets, strict review, legacy sunset).
-- Catalog generation, CI validation, authoring + security docs, 42 tests.
+- Catalog generation, CI validation, authoring + security docs.
+
+### Follow-up slice — implemented in `add-graph-agent-packs`
+
+- `agent` pack kind with per-host rendering for Claude, Cursor, OpenCode, and Gemini.
+- Ten graph-native subagents covering performance, tests, docs, tutorials, threat modeling,
+  architecture, migration, refactoring, incidents, and API impact.
+- 76 tests total (host rendering, install paths, validation, catalog).
 
 The MCP server is a **separate project** and is intentionally absent here.
 
@@ -325,6 +362,7 @@ rgctl-extras/
 ├── lib/                         # catalog, registry, install, frameworks, validate, util
 ├── packs/
 │   ├── skills/                  # rgctl-onboard, rgctl-change-plan, rgctl-tests, rgctl-di-audit
+│   ├── agents/                  # ten graph-native subagents
 │   ├── frameworks/              # java-micronaut, java-quarkus, java-guice-dagger, dotnet-minimal-api
 │   └── policies/                # impact-budgets, strict-review, legacy-sunset
 ├── schema/pack.schema.json

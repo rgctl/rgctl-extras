@@ -1,0 +1,14 @@
+{
+  "id": "rgctl-perf-engineer",
+  "kind": "agent",
+  "version": "0.1.0",
+  "tier": "official",
+  "summary": "Performance engineering from graph hotspots, call paths, and slices.",
+  "description": "A subagent that finds load-bearing code with PageRank, churn, and centrality; traces hot call paths with blast radius and CFG/PDG slices; and produces a measured performance review instead of guesses. Read-only apart from PERF_REVIEW.md.",
+  "min_rgctl": "0.4.30",
+  "rgctl_schema": 1,
+  "license": "MIT",
+  "tags": ["agent", "performance", "hotspots", "metrics", "profiling"],
+  "hosts": ["claude", "cursor", "opencode", "gemini"],
+  "network": false
+}

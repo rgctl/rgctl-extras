@@ -1,0 +1,14 @@
+{
+  "id": "rgctl-incident-responder",
+  "kind": "agent",
+  "version": "0.1.0",
+  "tier": "official",
+  "summary": "Turn a stack trace or failing symptom into a ranked call-path investigation.",
+  "description": "A subagent for incidents: map stack frames to symbols, trace callers and blast radius, slice the failing path, and correlate recent churn into a short, evidence-ranked incident note. Read-only apart from INCIDENT_NOTES.md.",
+  "min_rgctl": "0.4.30",
+  "rgctl_schema": 1,
+  "license": "MIT",
+  "tags": ["agent", "incident", "debugging", "stack-trace", "churn"],
+  "hosts": ["claude", "cursor", "opencode", "gemini"],
+  "network": false
+}
