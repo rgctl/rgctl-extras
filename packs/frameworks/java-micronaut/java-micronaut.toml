@@ -1,0 +1,45 @@
+language = "java"
+
+[[rules]]
+id = "micronaut.http.routes"
+framework = "micronaut"
+kind = "RouteDecorator"
+class_prefix_annotations = ["Controller"]
+method_annotations = [
+  { name = "Get", method = "GET" },
+  { name = "Post", method = "POST" },
+  { name = "Put", method = "PUT" },
+  { name = "Delete", method = "DELETE" },
+  { name = "Patch", method = "PATCH" },
+  { name = "Head", method = "HEAD" },
+  { name = "Options", method = "OPTIONS" },
+  { name = "Trace", method = "TRACE" },
+]
+tags = ["role:endpoint", "protocol:http"]
+vocab = "endpoint endpoints route routes http rest api controller micronaut"
+
+[[rules]]
+id = "micronaut.bean.ctor_di"
+framework = "micronaut"
+kind = "CtorOrStereotypeInject"
+annotations = ["Singleton", "Factory", "Client"]
+tags = ["role:di-consumer"]
+vocab = "dependency injection singleton factory client bean micronaut"
+target_vocab = "dependency injection provider service client bean"
+
+[[rules]]
+id = "micronaut.field.di"
+framework = "micronaut"
+kind = "FieldAnnotationInject"
+annotations = ["Client", "Property"]
+tags = ["role:di-consumer"]
+vocab = "dependency injection client property config field micronaut"
+target_vocab = "dependency injection provider service client configuration"
+
+[[rules]]
+id = "micronaut.qualifiers"
+framework = "micronaut"
+kind = "ConceptTagger"
+annotations = ["Primary", "Requires"]
+tags = ["role:di-qualifier"]
+vocab = "qualifier named primary requires bean selection micronaut"

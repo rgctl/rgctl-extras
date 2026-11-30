@@ -1,0 +1,13 @@
+{
+  "id": "legacy-sunset",
+  "kind": "policy",
+  "version": "0.1.0",
+  "tier": "official",
+  "summary": "Temporal policy template for paying down legacy code by a sunset date.",
+  "description": "A temporal policy preset: grace period, existing-violation SLA, and a sunset date that eventually escalates legacy violations to failures. Replace the example dates and tune the SLA before enabling.",
+  "min_rgctl": "0.4.30",
+  "rgctl_schema": 1,
+  "license": "MIT",
+  "tags": ["policy", "temporal", "legacy", "sunset"],
+  "network": false
+}

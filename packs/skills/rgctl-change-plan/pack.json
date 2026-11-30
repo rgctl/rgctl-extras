@@ -1,0 +1,13 @@
+{
+  "id": "rgctl-change-plan",
+  "kind": "skill",
+  "version": "0.1.0",
+  "tier": "official",
+  "summary": "Build an evidence-backed pre-edit change plan with blast radius and affected tests.",
+  "description": "Turns a change request into a bounded plan: which symbols move, who calls them, what the impact zone is, which DI/injection seams are involved, and how to verify and roll back.",
+  "min_rgctl": "0.4.30",
+  "rgctl_schema": 1,
+  "license": "MIT",
+  "tags": ["change-plan", "blast-radius", "impact", "pre-edit"],
+  "network": false
+}

@@ -1,0 +1,13 @@
+{
+  "id": "impact-budgets",
+  "kind": "policy",
+  "version": "0.1.0",
+  "tier": "official",
+  "summary": "CI starter policy: fail when blast radius or PR scope exceeds a budget.",
+  "description": "A conservative, repo-agnostic policy preset for rgctl check / review check: bounded impact zone, bounded PR size, and strict diff scope. Tune the numbers after the first week.",
+  "min_rgctl": "0.4.30",
+  "rgctl_schema": 1,
+  "license": "MIT",
+  "tags": ["policy", "ci", "blast-radius", "budgets"],
+  "network": false
+}

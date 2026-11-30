@@ -1,0 +1,14 @@
+{
+  "id": "java-quarkus",
+  "kind": "framework-rules",
+  "version": "0.1.0",
+  "tier": "verified",
+  "summary": "Quarkus CDI scopes and Reactive Messaging entry points for the core framework catalog.",
+  "description": "Additive framework-catalog rules for Quarkus Arc: CDI scopes as injectable beans, scope-based constructor injection, and @Incoming/@Outgoing messaging entry points.",
+  "min_rgctl": "0.4.30",
+  "rgctl_schema": 1,
+  "license": "MIT",
+  "language": "java",
+  "tags": ["java", "quarkus", "cdi", "dependency-injection", "framework-rules"],
+  "network": false
+}

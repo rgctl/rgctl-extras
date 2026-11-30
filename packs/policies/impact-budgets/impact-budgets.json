@@ -1,0 +1,10 @@
+{
+  "max_impact_nodes": 250,
+  "scope": {
+    "strict_diff": true
+  },
+  "size_limits": {
+    "max_changed_files": 50,
+    "max_scoped_entities": 300
+  }
+}

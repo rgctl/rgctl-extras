@@ -1,0 +1,13 @@
+{
+  "id": "rgctl-di-audit",
+  "kind": "skill",
+  "version": "0.1.0",
+  "tier": "official",
+  "summary": "Audit dependency injection: field injection, layering, cycles, and service locator use.",
+  "description": "Read-only DI review over existing Injects and AnnotatedWith edges with framework-aware checks and file:line evidence. Pair with the extras framework-rule packs when a framework is not detected.",
+  "min_rgctl": "0.4.30",
+  "rgctl_schema": 1,
+  "license": "MIT",
+  "tags": ["dependency-injection", "framework", "architecture", "review"],
+  "network": false
+}

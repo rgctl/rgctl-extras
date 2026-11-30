@@ -1,0 +1,25 @@
+language = "java"
+
+[[rules]]
+id = "guice.providers"
+framework = "guice"
+kind = "ConceptTagger"
+annotations = ["Provides", "ImplementedBy", "ProvidedBy"]
+tags = ["role:di-provider"]
+vocab = "dependency injection provides provider guice binding"
+
+[[rules]]
+id = "guice.qualifiers"
+framework = "guice"
+kind = "ConceptTagger"
+annotations = ["Named", "Qualifier", "BindingAnnotation"]
+tags = ["role:di-qualifier"]
+vocab = "qualifier named binding annotation guice selection"
+
+[[rules]]
+id = "dagger.modules"
+framework = "dagger"
+kind = "ConceptTagger"
+annotations = ["Module", "Binds", "IntoSet", "IntoMap", "Multibinds", "Subcomponent"]
+tags = ["role:di-provider"]
+vocab = "dependency injection module binds component subcomponent dagger graph"

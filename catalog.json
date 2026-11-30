@@ -1,0 +1,289 @@
+{
+  "generator": "rgctl-extras/scripts/build-catalog.js",
+  "packs": [
+    {
+      "description": "Additive framework-catalog rules for .NET Minimal APIs: MapGet/MapPost/... endpoints, [FromKeyedServices] injection, and GetRequiredService/GetService locator calls. Attribute-routed controllers are already covered by core.",
+      "files": [
+        {
+          "path": "dotnet-minimal-api.toml",
+          "sha256": "aca95b3d52ef8cea5b241d633252a8a3a8e4e9aa9aad404bdd981095f90f5c50"
+        }
+      ],
+      "id": "dotnet-minimal-api",
+      "kind": "framework-rules",
+      "language": "csharp",
+      "license": "MIT",
+      "min_rgctl": "0.4.30",
+      "network": false,
+      "rgctl_schema": 1,
+      "source": "packs/frameworks/dotnet-minimal-api",
+      "summary": "ASP.NET Minimal API routes, keyed services, and service-locator tagging.",
+      "tags": [
+        "aspnet",
+        "csharp",
+        "dependency-injection",
+        "dotnet",
+        "framework-rules",
+        "minimal-api"
+      ],
+      "tier": "verified",
+      "version": "0.1.0"
+    },
+    {
+      "description": "A conservative, repo-agnostic policy preset for rgctl check / review check: bounded impact zone, bounded PR size, and strict diff scope. Tune the numbers after the first week.",
+      "files": [
+        {
+          "path": "impact-budgets.json",
+          "sha256": "c1b5b3d5b3f7a30fab4b892855cc103617a2f9d0bf4b90bc1a5718576f0d2b2b"
+        }
+      ],
+      "id": "impact-budgets",
+      "kind": "policy",
+      "license": "MIT",
+      "min_rgctl": "0.4.30",
+      "network": false,
+      "rgctl_schema": 1,
+      "source": "packs/policies/impact-budgets",
+      "summary": "CI starter policy: fail when blast radius or PR scope exceeds a budget.",
+      "tags": [
+        "blast-radius",
+        "budgets",
+        "ci",
+        "policy"
+      ],
+      "tier": "official",
+      "version": "0.1.0"
+    },
+    {
+      "description": "Additive framework-catalog rules that tag Guice and Dagger bindings (@Provides, @Binds, @Module, @Component, @Subcomponent), qualifiers, and provided types. Injection annotations are already covered by core, so this pack avoids duplicate edges.",
+      "files": [
+        {
+          "path": "java-guice-dagger.toml",
+          "sha256": "db4b5c9629d033485b5505075f501bbf3fcb29150cc9283507654d1bf30ba148"
+        }
+      ],
+      "id": "java-guice-dagger",
+      "kind": "framework-rules",
+      "language": "java",
+      "license": "MIT",
+      "min_rgctl": "0.4.30",
+      "network": false,
+      "rgctl_schema": 1,
+      "source": "packs/frameworks/java-guice-dagger",
+      "summary": "Guice/Dagger provider, module, and qualifier tagging for the core framework catalog.",
+      "tags": [
+        "dagger",
+        "dependency-injection",
+        "framework-rules",
+        "guice",
+        "java"
+      ],
+      "tier": "verified",
+      "version": "0.1.0"
+    },
+    {
+      "description": "Additive framework-catalog rules for Micronaut: @Controller routes, @Singleton/@Factory bean injection, and @Client/@Property field injection. Apply to a core checkout and rebuild; rules are compile-time, not runtime plugins.",
+      "files": [
+        {
+          "path": "java-micronaut.toml",
+          "sha256": "923ed5be8caf795eb171c8267485a59ae47646cf43412a83b24b83464eb84a6b"
+        }
+      ],
+      "id": "java-micronaut",
+      "kind": "framework-rules",
+      "language": "java",
+      "license": "MIT",
+      "min_rgctl": "0.4.30",
+      "network": false,
+      "rgctl_schema": 1,
+      "source": "packs/frameworks/java-micronaut",
+      "summary": "Micronaut routes, beans, and client injection for the core framework catalog.",
+      "tags": [
+        "dependency-injection",
+        "framework-rules",
+        "java",
+        "micronaut"
+      ],
+      "tier": "verified",
+      "version": "0.1.0"
+    },
+    {
+      "description": "Additive framework-catalog rules for Quarkus Arc: CDI scopes as injectable beans, scope-based constructor injection, and @Incoming/@Outgoing messaging entry points.",
+      "files": [
+        {
+          "path": "java-quarkus.toml",
+          "sha256": "216859652f266994c03eb124dc56ac29e483c9272800075a747876ecf6d9cce0"
+        }
+      ],
+      "id": "java-quarkus",
+      "kind": "framework-rules",
+      "language": "java",
+      "license": "MIT",
+      "min_rgctl": "0.4.30",
+      "network": false,
+      "rgctl_schema": 1,
+      "source": "packs/frameworks/java-quarkus",
+      "summary": "Quarkus CDI scopes and Reactive Messaging entry points for the core framework catalog.",
+      "tags": [
+        "cdi",
+        "dependency-injection",
+        "framework-rules",
+        "java",
+        "quarkus"
+      ],
+      "tier": "verified",
+      "version": "0.1.0"
+    },
+    {
+      "description": "A temporal policy preset: grace period, existing-violation SLA, and a sunset date that eventually escalates legacy violations to failures. Replace the example dates and tune the SLA before enabling.",
+      "files": [
+        {
+          "path": "legacy-sunset.json",
+          "sha256": "bd2ce94473504664440f0f95166f36608b6d2bdd899a9a1d6cc5f86d3c1b0d8e"
+        }
+      ],
+      "id": "legacy-sunset",
+      "kind": "policy",
+      "license": "MIT",
+      "min_rgctl": "0.4.30",
+      "network": false,
+      "rgctl_schema": 1,
+      "source": "packs/policies/legacy-sunset",
+      "summary": "Temporal policy template for paying down legacy code by a sunset date.",
+      "tags": [
+        "legacy",
+        "policy",
+        "sunset",
+        "temporal"
+      ],
+      "tier": "official",
+      "version": "0.1.0"
+    },
+    {
+      "description": "Turns a change request into a bounded plan: which symbols move, who calls them, what the impact zone is, which DI/injection seams are involved, and how to verify and roll back.",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "9c78efa983a364798aef74d8ec8642c42728363ec636a33a83f447abf083dc9e"
+        }
+      ],
+      "id": "rgctl-change-plan",
+      "kind": "skill",
+      "license": "MIT",
+      "min_rgctl": "0.4.30",
+      "network": false,
+      "rgctl_schema": 1,
+      "source": "packs/skills/rgctl-change-plan",
+      "summary": "Build an evidence-backed pre-edit change plan with blast radius and affected tests.",
+      "tags": [
+        "blast-radius",
+        "change-plan",
+        "impact",
+        "pre-edit"
+      ],
+      "tier": "official",
+      "version": "0.1.0"
+    },
+    {
+      "description": "Read-only DI review over existing Injects and AnnotatedWith edges with framework-aware checks and file:line evidence. Pair with the extras framework-rule packs when a framework is not detected.",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "5b2fc2c2fd4602690bc1d1ba9444bf44637e5540e5d90c7c1f877e75c3bb34c1"
+        }
+      ],
+      "id": "rgctl-di-audit",
+      "kind": "skill",
+      "license": "MIT",
+      "min_rgctl": "0.4.30",
+      "network": false,
+      "rgctl_schema": 1,
+      "source": "packs/skills/rgctl-di-audit",
+      "summary": "Audit dependency injection: field injection, layering, cycles, and service locator use.",
+      "tags": [
+        "architecture",
+        "dependency-injection",
+        "framework",
+        "review"
+      ],
+      "tier": "official",
+      "version": "0.1.0"
+    },
+    {
+      "description": "A 10-minute onboarding workflow over the rgctl graph: readiness, system shape, communities, hotspots, entry points, and the call paths worth reading first.",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "d97cb4b2cb2a74beee676843fab900585a45d9b3d1113de61768f18a7055f035"
+        }
+      ],
+      "id": "rgctl-onboard",
+      "kind": "skill",
+      "license": "MIT",
+      "min_rgctl": "0.4.30",
+      "network": false,
+      "rgctl_schema": 1,
+      "source": "packs/skills/rgctl-onboard",
+      "summary": "Produce an evidence-backed architecture brief for an unfamiliar repository.",
+      "tags": [
+        "architecture",
+        "communities",
+        "metrics",
+        "onboarding"
+      ],
+      "tier": "official",
+      "version": "0.1.0"
+    },
+    {
+      "description": "Uses callers, relations, and path heuristics to narrow a full test suite to the tests that actually reach the changed code, with per-ecosystem run commands.",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "0f2fe099e674baec79dd2151b5724675cec91ca3b2e2186a047ac976dcc71045"
+        }
+      ],
+      "id": "rgctl-tests",
+      "kind": "skill",
+      "license": "MIT",
+      "min_rgctl": "0.4.30",
+      "network": false,
+      "rgctl_schema": 1,
+      "source": "packs/skills/rgctl-tests",
+      "summary": "Map changed symbols to impacted tests and print the exact commands to run.",
+      "tags": [
+        "ci",
+        "impact",
+        "tests",
+        "verification"
+      ],
+      "tier": "official",
+      "version": "0.1.0"
+    },
+    {
+      "description": "A strict review-check preset for teams that only want new violations to block a PR: zero impact budget, new-violations-only scope, regression failures, and PR size limits.",
+      "files": [
+        {
+          "path": "strict-review.json",
+          "sha256": "625fc04257a1035096bef1fda4e746830679a1785c97175ad36cebfaba056b5f"
+        }
+      ],
+      "id": "strict-review",
+      "kind": "policy",
+      "license": "MIT",
+      "min_rgctl": "0.4.30",
+      "network": false,
+      "rgctl_schema": 1,
+      "source": "packs/policies/strict-review",
+      "summary": "Review gate: fail on any new impact violation and on regressions.",
+      "tags": [
+        "gate",
+        "policy",
+        "regressions",
+        "review"
+      ],
+      "tier": "official",
+      "version": "0.1.0"
+    }
+  ],
+  "schema_version": 1
+}

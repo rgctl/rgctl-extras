@@ -1,0 +1,43 @@
+{
+  "name": "@rgctl/extras",
+  "version": "0.1.0",
+  "description": "Community skills, DI/framework rule packs, and policy presets for rgctl",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "rgctl-extras": "bin/extras.js"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "packs/",
+    "schema/",
+    "docs/",
+    "catalog.json",
+    "README.md",
+    "CONTRIBUTING.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test",
+    "catalog": "node scripts/build-catalog.js",
+    "catalog:check": "node scripts/build-catalog.js --check",
+    "validate": "node scripts/validate-packs.js",
+    "registry": "node scripts/sync-registry.js",
+    "prepack": "node scripts/build-catalog.js --check && node scripts/validate-packs.js"
+  },
+  "keywords": [
+    "rgctl",
+    "agent-skills",
+    "code-graph",
+    "dependency-injection",
+    "static-analysis"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rgctl/extras.git"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "rgctl-tests",
+  "kind": "skill",
+  "version": "0.1.0",
+  "tier": "official",
+  "summary": "Map changed symbols to impacted tests and print the exact commands to run.",
+  "description": "Uses callers, relations, and path heuristics to narrow a full test suite to the tests that actually reach the changed code, with per-ecosystem run commands.",
+  "min_rgctl": "0.4.30",
+  "rgctl_schema": 1,
+  "license": "MIT",
+  "tags": ["tests", "impact", "ci", "verification"],
+  "network": false
+}

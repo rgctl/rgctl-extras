@@ -1,0 +1,14 @@
+{
+  "id": "java-micronaut",
+  "kind": "framework-rules",
+  "version": "0.1.0",
+  "tier": "verified",
+  "summary": "Micronaut routes, beans, and client injection for the core framework catalog.",
+  "description": "Additive framework-catalog rules for Micronaut: @Controller routes, @Singleton/@Factory bean injection, and @Client/@Property field injection. Apply to a core checkout and rebuild; rules are compile-time, not runtime plugins.",
+  "min_rgctl": "0.4.30",
+  "rgctl_schema": 1,
+  "license": "MIT",
+  "language": "java",
+  "tags": ["java", "micronaut", "dependency-injection", "framework-rules"],
+  "network": false
+}

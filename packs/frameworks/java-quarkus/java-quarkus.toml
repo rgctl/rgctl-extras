@@ -1,0 +1,34 @@
+language = "java"
+
+[[rules]]
+id = "quarkus.cdi.scopes"
+framework = "quarkus"
+kind = "ConceptTagger"
+annotations = ["ApplicationScoped", "Dependent", "RequestScoped", "SessionScoped", "ConversationScoped"]
+tags = ["role:di-provider"]
+vocab = "cdi scope bean application dependent request session conversation quarkus"
+
+[[rules]]
+id = "quarkus.cdi.ctor_di"
+framework = "quarkus"
+kind = "CtorOrStereotypeInject"
+annotations = ["ApplicationScoped", "Dependent"]
+tags = ["role:di-consumer"]
+vocab = "dependency injection cdi scope constructor bean quarkus"
+target_vocab = "dependency injection provider service bean"
+
+[[rules]]
+id = "quarkus.reactive.messaging"
+framework = "quarkus"
+kind = "ConceptTagger"
+annotations = ["Incoming", "Outgoing"]
+tags = ["role:entrypoint", "protocol:messaging"]
+vocab = "kafka kinesis amqp reactive messaging incoming outgoing channel quarkus"
+
+[[rules]]
+id = "quarkus.producers"
+framework = "quarkus"
+kind = "ConceptTagger"
+annotations = ["Produces"]
+tags = ["role:di-provider"]
+vocab = "dependency injection produces producer bean cdi quarkus"

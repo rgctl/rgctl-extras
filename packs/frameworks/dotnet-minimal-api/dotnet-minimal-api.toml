@@ -1,0 +1,32 @@
+language = "csharp"
+
+[[rules]]
+id = "aspnet.minimal.routes"
+framework = "aspnet-minimal-api"
+kind = "RouteCall"
+router_callees = [
+  { name = "MapGet", method = "GET" },
+  { name = "MapPost", method = "POST" },
+  { name = "MapPut", method = "PUT" },
+  { name = "MapDelete", method = "DELETE" },
+  { name = "MapPatch", method = "PATCH" },
+  { name = "MapMethods", method = "ANY" },
+]
+tags = ["role:endpoint", "protocol:http"]
+vocab = "endpoint endpoints route routes http rest minimal api aspnet"
+
+[[rules]]
+id = "aspnet.keyed_services"
+framework = "aspnet-minimal-api"
+kind = "ConceptTagger"
+annotations = ["FromKeyedServices"]
+tags = ["role:di-consumer"]
+vocab = "dependency injection keyed services fromkeyedservices aspnet"
+
+[[rules]]
+id = "aspnet.service_locator"
+framework = "aspnet-minimal-api"
+kind = "ConceptTagger"
+call_callees = ["GetRequiredService", "GetService", "GetKeyedService"]
+tags = ["role:service-locator"]
+vocab = "service locator getrequiredservice getservice getkeyedservice aspnet"

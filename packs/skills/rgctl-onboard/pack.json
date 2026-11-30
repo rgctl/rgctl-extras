@@ -1,0 +1,13 @@
+{
+  "id": "rgctl-onboard",
+  "kind": "skill",
+  "version": "0.1.0",
+  "tier": "official",
+  "summary": "Produce an evidence-backed architecture brief for an unfamiliar repository.",
+  "description": "A 10-minute onboarding workflow over the rgctl graph: readiness, system shape, communities, hotspots, entry points, and the call paths worth reading first.",
+  "min_rgctl": "0.4.30",
+  "rgctl_schema": 1,
+  "license": "MIT",
+  "tags": ["onboarding", "architecture", "communities", "metrics"],
+  "network": false
+}

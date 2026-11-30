@@ -1,0 +1,14 @@
+{
+  "id": "java-guice-dagger",
+  "kind": "framework-rules",
+  "version": "0.1.0",
+  "tier": "verified",
+  "summary": "Guice/Dagger provider, module, and qualifier tagging for the core framework catalog.",
+  "description": "Additive framework-catalog rules that tag Guice and Dagger bindings (@Provides, @Binds, @Module, @Component, @Subcomponent), qualifiers, and provided types. Injection annotations are already covered by core, so this pack avoids duplicate edges.",
+  "min_rgctl": "0.4.30",
+  "rgctl_schema": 1,
+  "license": "MIT",
+  "language": "java",
+  "tags": ["java", "guice", "dagger", "dependency-injection", "framework-rules"],
+  "network": false
+}

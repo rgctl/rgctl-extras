@@ -1,0 +1,17 @@
+{
+  "max_impact_nodes": 500,
+  "temporal": {
+    "effective_from": "2026-12-01",
+    "grace_period_days": 90,
+    "severity_during_grace": "warn",
+    "fail_existing_after_grace": true,
+    "violation_sla_days": 180,
+    "enforce_sla": true,
+    "sunset_date": "2027-06-30",
+    "sunset_warn_days": 60
+  },
+  "size_limits": {
+    "max_changed_files": 80,
+    "max_scoped_entities": 500
+  }
+}

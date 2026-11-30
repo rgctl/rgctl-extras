@@ -1,0 +1,14 @@
+{
+  "id": "dotnet-minimal-api",
+  "kind": "framework-rules",
+  "version": "0.1.0",
+  "tier": "verified",
+  "summary": "ASP.NET Minimal API routes, keyed services, and service-locator tagging.",
+  "description": "Additive framework-catalog rules for .NET Minimal APIs: MapGet/MapPost/... endpoints, [FromKeyedServices] injection, and GetRequiredService/GetService locator calls. Attribute-routed controllers are already covered by core.",
+  "min_rgctl": "0.4.30",
+  "rgctl_schema": 1,
+  "license": "MIT",
+  "language": "csharp",
+  "tags": ["csharp", "dotnet", "aspnet", "minimal-api", "dependency-injection", "framework-rules"],
+  "network": false
+}
